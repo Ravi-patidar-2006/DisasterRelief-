@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: disaster-relief-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_INITIAL_PASSWORD
+        value: Relief@123
+      - key: CORS_ORIGINS
+        value: "*"
+
+  - type: web
+    name: disaster-relief-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: disaster-relief-api
+          property: url
