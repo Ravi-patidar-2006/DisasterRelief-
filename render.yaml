@@ -9,7 +9,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ADMIN_INITIAL_PASSWORD
-        value: Relief@123
+        sync: false
       - key: CORS_ORIGINS
         value: "*"
 

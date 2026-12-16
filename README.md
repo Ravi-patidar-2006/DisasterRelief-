@@ -58,11 +58,9 @@ This repository includes [`render.yaml`](render.yaml) to deploy both the **FastA
 2. On Render, click **New + -> Blueprint** and select the repository.
 3. Set `ADMIN_INITIAL_PASSWORD` in Render environment variables (or update it later inside `/admin` -> **Admin Password**).
 
-## Demo Accounts (Default Password: `Relief@123`)
-- **Admin (`/login` -> Admin Login tab):** `admin@disasterrelief.org`
-- **Verified NGO:** `ngo@disasterrelief.org`
-- **Volunteer:** `volunteer@disasterrelief.org`
-- **Citizen / Requester:** `requester@disasterrelief.org`
+## User Roles & Access
+- **Citizens / Volunteers / NGOs:** Register and log in via `/register` and `/login`.
+- **Admin Coordinator:** Sign in via the **Admin Login** tab on `/login` using privately configured administrator credentials (`ADMIN_INITIAL_PASSWORD` environment variable, updatable anytime in `/admin` -> **Admin Password**).
 
 ## Safety Notes
 - Does not replace official emergency services (links to **112 ERSS** and **NDMA India**).
